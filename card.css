@@ -1,0 +1,110 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  background-color:  chocolate;
+  justify-content: center;
+  align-items: center;
+   font-family: cursive;
+}
+
+.container .card {
+  width: 250px;
+  height: 350px;
+  border: 3px solid rgb(0,25,0);
+  border-radius: 3px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.container .card::before {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-top: 3px solid rgb(0,250,0);
+  border-left: 3px solid rgb(255,192,203);
+  top: -3px;
+  left: -3px;
+  border-radius: 6px;
+}
+
+.container .card::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-right: 3px solid rgb(0,250,0);
+  border-bottom: 3px solid rgb(255,192,203);
+  right: -3px;
+  bottom: -3px;
+   border-radius: 6px;
+}
+
+.container .card h1 {
+    color: rgb(0, 255, 128);
+    font-size: 25px;
+    letter-spacing: -4px;
+    font-family: cursive;
+    transform: translateY(100px);
+}
+.container .card p {
+    color: white;
+    font-size: 15px;
+    text-align: center;
+    padding: 20px;
+    transform: scale(0) translateY(200px);
+}
+
+.container .card button {
+    display: block;
+    width: 100px;
+    height: 24px;
+    background-color: rgb(43, 19, 179);
+    outline: none;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    transform: scale(0);
+}
+
+.card:hover::after {
+    right: -11px;
+  bottom: -11px;
+  transition: .3s ;
+}
+
+.card:hover::before {
+    left: -11px;
+  top: -11px;
+  transition: .3s;
+}
+
+.card:hover h1 span:nth-child(even) {
+    color: rgb(255, 10, 10);
+    transition: .3s;
+}
+
+.card:hover h1 {
+    transform: translateY(0);
+    transition: .5s;
+}
+
+.card:hover p {
+    transform: scale(1) translateY(0);
+    transition: .5s;
+}
+
+.card:hover button {
+    transform: scale(1);
+    transition: .3s;
+}
